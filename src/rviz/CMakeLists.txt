@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.5)
+# 最低版本从 3.5 升到 3.12+，因为 FindPython3 需要
+cmake_minimum_required(VERSION 3.12)
 project(rviz)
 
 if (POLICY CMP0042)
@@ -148,7 +149,13 @@ find_package(catkin REQUIRED
   visualization_msgs
 )
 
-find_package(PythonLibs "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}" REQUIRED)
+# ---- 替换原来的 FindPythonLibs ----
+# 关键：强制只在虚拟环境中查找 Python
+set(Python3_FIND_VIRTUALENV ONLY)
+find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
+
+# 映射到旧变量名，保持下面代码不动
+set(PYTHON_INCLUDE_PATH ${Python3_INCLUDE_DIRS})
 
 find_package(Eigen3 QUIET)
 if(NOT EIGEN3_FOUND)

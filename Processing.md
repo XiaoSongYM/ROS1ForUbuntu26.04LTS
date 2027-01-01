@@ -223,3 +223,17 @@ It asked for Python 2 before!
 ```bash
 sudo apt install liburdfdom-dev liburdfdom-tools
 ```
+
+## rviz
+
+I edited `src/rviz/CMakeLists.txt`, same as rospack, and made it always use venv first.
+
+```bash
+sudo apt install libassimp-dev libogre-1.12-dev
+```
+
+yaml-cpp is also needed
+
+```bash
+sudo apt install libyaml-cpp-dev
+```
