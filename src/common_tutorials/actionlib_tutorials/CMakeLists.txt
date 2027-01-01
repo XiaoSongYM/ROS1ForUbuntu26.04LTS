@@ -5,7 +5,7 @@ project(actionlib_tutorials)
 find_package(catkin REQUIRED COMPONENTS actionlib message_generation)
 
 ## Find Boost
-find_package(Boost REQUIRED COMPONENTS system thread)
+find_package(Boost REQUIRED COMPONENTS thread)
 
 ## Add actions
 add_action_files(DIRECTORY action FILES Fibonacci.action Averaging.action)
