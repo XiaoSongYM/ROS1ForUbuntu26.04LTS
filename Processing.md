@@ -1,3 +1,7 @@
+# Configure and Compile
+```bash
+./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release -DPYTHON_EXECUTABLE=$(which python) -DSETUPTOOLS_DEB_LAYOUT=OFF
+```
 
 ## Python(pyenv + .venv)
 3.8.20
@@ -78,4 +82,15 @@ Make sure TinyXML2 is fine!
 ```bash
 sudo apt install libtinyxml2-dev
 ```
+
+## rosconsole for utest and for newer version of log4cxx
+
+```bash
+sudo apt install liblog4cxx-dev
+```
+
+To activate the new version of liblog4cxx-dev,
+I edited `src/rosconsole/src/rosconsole/impl/rosconsole_log4cxx.cpp`
+to satisfy the compile need.
+
 
