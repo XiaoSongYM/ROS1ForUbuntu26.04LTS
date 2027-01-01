@@ -6,3 +6,15 @@ install_isolated/
 
 .catkin_workspace
 noetic-desktop.rosinstal
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# sip in-tree build outputs (configure.py / make)
+dependencies/sip-4.19.25/**/Makefile
+dependencies/sip-4.19.25/**/*.o
+dependencies/sip-4.19.25/installed.txt
+dependencies/sip-4.19.25/sipgen/sip
+dependencies/sip-4.19.25/siplib/sip.exp
+dependencies/sip-4.19.25/siplib/sip.so
