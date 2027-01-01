@@ -129,3 +129,15 @@ Meanwhile, Also use PyQt5==5.15.2
 ```bash
 pip install PyQt5==5.15.2
 ```
+
+## roslz4
+
+I edited `src/ros_comm/roslz4/CMakeLists.txt`, same as rospack, and made it always use venv first (Python bindings).
+
+## std_msgs
+
+Make sure empy is pinned to 3.3.4 in the venv!
+
+```bash
+pip install empy==3.3.4
+```
