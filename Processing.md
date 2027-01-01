@@ -68,3 +68,14 @@ sudo apt install libconsole-bridge-dev
 ```bash
 sudo apt install libpoco-dev
 ```
+
+## rospack
+
+I edited `src/rospack/CMakeLists.txt` and made it always use venv first.
+
+Make sure TinyXML2 is fine!
+
+```bash
+sudo apt install libtinyxml2-dev
+```
+
