@@ -42,7 +42,7 @@ def remove_boost_system(text):
             tail = args[components.end() :].lstrip()
             args = head + (" " + tail if tail else "")
 
-        return match.group(0)[: match.start("args")] + args + ")"
+        return match.group(0)[: match.start("args") - match.start()] + args + ")"
 
     return BOOST_FIND.sub(update_find_package, text)
 
