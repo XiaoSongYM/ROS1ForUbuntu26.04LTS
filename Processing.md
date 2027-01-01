@@ -181,13 +181,36 @@ Also numpy
 pip install numpy
 ```
 
-Make sure Boost python matches the venv Python, please!
-So Let's try compile boost!
+Make sure Boost python matches the venv Python!
+Let's Compile Boost.Python 1.90.0 (same version as system Boost) into `dependencies/build_libs`.
+
+b2 reads Python settings from `project-config.jam` (jam is b2's config language).
+The venv's `include/python3.8` only has sip.h, so rewrite its `using python` line
+to point at the real pyenv headers. With the venv activated, from repo root:
 
 ```bash
-cd ~/workspace/ros1/dependencies/boost_1_90_0
-./bootstrap.sh --with-python=$(which python)
-./b2 -j28 --with-python link=shared variant=release
+cd dependencies/boost_1_90_0
+./bootstrap.sh --with-python=$(which python)  # only if b2 doesn't exist yet
+PY_INC=$(python -c "import sysconfig; print(sysconfig.get_path('include'))")
+PY_LIB=$(python -c "import sysconfig; print(sysconfig.get_config_var('LIBDIR'))")
+sed -i "s|using python : 3.8 :.*|using python : 3.8 : $(which python) : $PY_INC : $PY_LIB ;|" project-config.jam
+
+# Build and install (no sudo):
+./b2 -j28 --with-python link=shared variant=release \
+  --build-dir=/tmp/boost-b2-build --prefix=../build_libs install
+```
+
+`--build-dir` is required: an earlier `sudo b2 install` left root-owned staging dirs in `bin.v2`, where config generation fails with Permission denied. No sudo needed.
+
+Check: `ls ../build_libs/lib/libboost_python38.so*` and `../build_libs/lib/cmake/boost_python-1.90.0/boost_python-config.cmake` (must exist).
+
+`CMakeLists.txt` points `Boost_DIR` (cache, FORCE) at `build_libs/lib/cmake/Boost-1.90.0`.
+Delete `build_isolated/cv_bridge` before rebuilding — stale Boost targets persist across reconfigures.
+
+cv2 is needed in the venv (keep numpy < 2); without it, import fails with a misleading `'Boost.Python.function' object has no attributes (assign to .__doc__)`:
+
+```bash
+pip install opencv-python==4.10.0.84
 ```
 
 ## tf2_py

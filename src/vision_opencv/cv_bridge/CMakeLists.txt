@@ -10,8 +10,11 @@ if(NOT ANDROID)
   set(Python3_FIND_VIRTUALENV ONLY)
   find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
 
-  # 显式请求与 venv Python 同版本构建的 Boost.Python（python38）；
-  # 不带版本号的 python 组件会选到错误变体（2.7 / 3.14）
+  # 使用手动编译的 Boost.Python 3.8（dependencies/build_libs）；系统的是 3.14 变体
+  # 必须写入缓存：CMake 3.16 config 模式只认缓存里的 Boost_DIR
+  get_filename_component(_build_libs_boost_dir
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../dependencies/build_libs/lib/cmake/Boost-1.90.0" ABSOLUTE)
+  set(Boost_DIR "${_build_libs_boost_dir}" CACHE PATH "手动编译的 Boost.Python 3.8" FORCE)
   find_package(Boost REQUIRED python${Python3_VERSION_MAJOR}${Python3_VERSION_MINOR})
 else()
 find_package(Boost REQUIRED)
