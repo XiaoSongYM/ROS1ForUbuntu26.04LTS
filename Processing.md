@@ -62,3 +62,9 @@ sudo apt install libboost-filesystem-dev
 ```bash
 sudo apt install libconsole-bridge-dev
 ```
+
+## Poco
+
+```bash
+sudo apt install libpoco-dev
+```
