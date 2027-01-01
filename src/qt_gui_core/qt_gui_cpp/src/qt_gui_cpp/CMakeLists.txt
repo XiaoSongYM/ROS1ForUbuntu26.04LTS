@@ -1,5 +1,10 @@
-set(Python_ADDITIONAL_VERSIONS "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}")
-find_package(PythonLibs "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}" REQUIRED)
+# ---- 替换原来的 FindPythonLibs ----
+# 关键：强制只在虚拟环境中查找 Python
+set(Python3_FIND_VIRTUALENV ONLY)
+find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
+
+# 映射到旧变量名，保持下面代码不动
+set(PYTHON_INCLUDE_DIR ${Python3_INCLUDE_DIRS})
 find_package(Qt5Widgets REQUIRED)
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")

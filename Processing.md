@@ -93,4 +93,39 @@ To activate the new version of liblog4cxx-dev,
 I edited `src/rosconsole/src/rosconsole/impl/rosconsole_log4cxx.cpp`
 to satisfy the compile need.
 
+## qt_gui_cpp
 
+I edited `src/qt_gui_core/qt_gui_cpp/CMakeLists.txt` and `src/qt_gui_core/qt_gui_cpp/src/qt_gui_cpp/CMakeLists.txt`, same as rospack, and made it always use venv first.
+
+TinyXML is also needed
+
+```bash
+sudo apt install libtinyxml-dev
+```
+
+Qt5Widgets is also also needed
+
+```bash
+sudo apt install qtbase5-dev
+```
+
+## python_qt_binding
+
+I edited `src/python_qt_binding/cmake/sip_helper.cmake`, same as rospack, and made it always use venv first.
+PS: qt_gui_cpp_sip and rviz sip share it.
+
+Make sure SIP (PyQt5) is in the venv!
+But where does the sip go?
+In `dependencies/sip-4.19.25`
+
+```bash
+cd dependencies/sip-4.19.25
+python configure.py
+make make -j$(nproc) && make install
+```
+
+Meanwhile, Also use PyQt5==5.15.2
+
+```bash
+pip install PyQt5==5.15.2
+```

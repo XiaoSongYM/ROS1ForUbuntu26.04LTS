@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.5)
+# 最低版本从 3.5 升到 3.12+，因为 FindPython3 需要
+cmake_minimum_required(VERSION 3.12)
 project(qt_gui_cpp)
 
 find_package(catkin REQUIRED COMPONENTS cmake_modules pluginlib)
