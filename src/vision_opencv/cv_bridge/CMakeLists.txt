@@ -1,18 +1,18 @@
-cmake_minimum_required(VERSION 3.0.2)
+# 最低版本从 3.0.2 升到 3.12+，因为 FindPython3 需要
+cmake_minimum_required(VERSION 3.12)
 project(cv_bridge)
 
 find_package(catkin REQUIRED COMPONENTS rosconsole sensor_msgs)
 
 if(NOT ANDROID)
-  find_package(PythonLibs)
+  # ---- 替换原来的 FindPythonLibs ----
+  # 关键：强制只在虚拟环境中查找 Python
+  set(Python3_FIND_VIRTUALENV ONLY)
+  find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
 
-  if(PYTHONLIBS_VERSION_STRING VERSION_LESS "3.8")
-    # Debian Buster
-    find_package(Boost REQUIRED python37)
-  else()
-    # Ubuntu Focal
-    find_package(Boost REQUIRED python)
-  endif()
+  # 显式请求与 venv Python 同版本构建的 Boost.Python（python38）；
+  # 不带版本号的 python 组件会选到错误变体（2.7 / 3.14）
+  find_package(Boost REQUIRED python${Python3_VERSION_MAJOR}${Python3_VERSION_MINOR})
 else()
 find_package(Boost REQUIRED)
 endif()

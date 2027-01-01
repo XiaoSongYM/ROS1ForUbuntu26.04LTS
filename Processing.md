@@ -162,12 +162,35 @@ sudo apt install libgpgme-dev
 
 ## cv_bridge
 
+I edited `src/vision_opencv/cv_bridge/CMakeLists.txt` and its `src/CMakeLists.txt`, same as rospack, and made it always use venv first.
+
+Boost python is needed
+
 ```bash
 sudo apt install libboost-python-dev
+```
+
+OpenCV is also needed
+
+```bash
+sudo apt install libopencv-dev
+```
+
+Also numpy
+```bash
+pip install numpy
+```
+
+Make sure Boost python matches the venv Python, please!
+So Let's try compile boost!
+
+```bash
+cd ~/workspace/ros1/dependencies/boost_1_90_0
+./bootstrap.sh --with-python=$(which python)
+./b2 -j28 --with-python link=shared variant=release
 ```
 
 ## tf2_py
 
 I edited `src/geometry2/tf2_py/CMakeLists.txt`, same as rospack, and made it always use venv first.
 It asked for Python 2 before!
-```

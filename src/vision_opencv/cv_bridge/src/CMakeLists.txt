@@ -12,8 +12,15 @@ install(TARGETS ${PROJECT_NAME}
 
 if(NOT ANDROID)
 # add a Boost Python library
-find_package(PythonInterp REQUIRED)
-find_package(PythonLibs "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}")
+# ---- 替换原来的 FindPythonLibs ----
+# 关键：强制只在虚拟环境中查找 Python
+set(Python3_FIND_VIRTUALENV ONLY)
+find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
+
+# 映射到旧变量名，保持下面代码不动
+set(PYTHON_EXECUTABLE ${Python3_EXECUTABLE})
+set(PYTHON_INCLUDE_PATH ${Python3_INCLUDE_DIRS})
+set(PYTHON_LIBRARIES  ${Python3_LIBRARIES})
 
 #Get the numpy include directory from its python module
 if(NOT PYTHON_NUMPY_INCLUDE_DIR)
