@@ -159,3 +159,9 @@ sudo apt install liburdfdom-headers-dev
 ```bash
 sudo apt install libgpgme-dev
 ```
+
+## tf2_py
+
+I edited `src/geometry2/tf2_py/CMakeLists.txt`, same as rospack, and made it always use venv first.
+It asked for Python 2 before!
+```

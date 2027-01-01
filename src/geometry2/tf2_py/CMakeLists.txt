@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.0.2)
+# 最低版本从 3.0.2 升到 3.12+，因为 FindPython3 需要
+cmake_minimum_required(VERSION 3.12)
 project(tf2_py)
 
 ## Find catkin macros and libraries
@@ -10,7 +11,14 @@ find_package(catkin REQUIRED COMPONENTS rospy tf2)
 # find_package(Boost REQUIRED COMPONENTS system)
 
 
-find_package(PythonLibs 2 REQUIRED)
+# ---- 替换原来的 FindPythonLibs ----
+# 关键：强制只在虚拟环境中查找 Python
+set(Python3_FIND_VIRTUALENV ONLY)
+find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
+
+# 映射到旧变量名，保持下面代码不动
+set(PYTHON_INCLUDE_PATH ${Python3_INCLUDE_DIRS})
+set(PYTHON_LIBRARIES  ${Python3_LIBRARIES})
 include_directories(${PYTHON_INCLUDE_PATH} ${catkin_INCLUDE_DIRS})
 
 ## Uncomment this if the package has a setup.py. This macro ensures
