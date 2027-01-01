@@ -153,3 +153,9 @@ sudo apt install liborocos-kdl-dev
 ```bash
 sudo apt install liburdfdom-headers-dev
 ```
+
+## rosbag_storage
+
+```bash
+sudo apt install libgpgme-dev
+```
