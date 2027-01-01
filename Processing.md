@@ -31,3 +31,34 @@ s.t.
 ```bash
 python remove_boost_system.py
 ```
+
+## Make sure filesystem exists
+```Error
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:141 (find_package):
+  Could not find a package configuration file provided by "boost_filesystem"
+  (requested version 1.90.0) with any of the following names:
+
+    boost_filesystemConfig.cmake
+    boost_filesystem-config.cmake
+
+  Add the installation prefix of "boost_filesystem" to CMAKE_PREFIX_PATH or
+  set "boost_filesystem_DIR" to a directory containing one of the above
+  files.  If "boost_filesystem" provides a separate development package or
+  SDK, be sure it has been installed.
+Call Stack (most recent call first):
+  /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:262 (boost_find_component)
+  /home/imxs/.local/share/cmvm/versions/3.16.0/share/cmake-3.16/Modules/FindBoost.cmake:443 (find_package)
+  CMakeLists.txt:12 (find_package)
+```
+
+s.t.
+
+```bash
+sudo apt install libboost-filesystem-dev
+```
+
+## console_bridge
+
+```bash
+sudo apt install libconsole-bridge-dev
+```
