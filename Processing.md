@@ -217,3 +217,9 @@ pip install opencv-python==4.10.0.84
 
 I edited `src/geometry2/tf2_py/CMakeLists.txt`, same as rospack, and made it always use venv first.
 It asked for Python 2 before!
+
+## urdf
+
+```bash
+sudo apt install liburdfdom-dev liburdfdom-tools
+```
