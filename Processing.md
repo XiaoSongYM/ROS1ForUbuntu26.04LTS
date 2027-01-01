@@ -141,3 +141,9 @@ Make sure empy is pinned to 3.3.4 in the venv!
 ```bash
 pip install empy==3.3.4
 ```
+
+## eigen_conversions
+
+```bash
+sudo apt install liborocos-kdl-dev
+```
