@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.0.2)
+# 最低版本从 3.0.2 升到 3.12+，因为 FindPython3 需要
+cmake_minimum_required(VERSION 3.12)
 
 project(roslz4)
 
@@ -40,8 +41,14 @@ target_link_libraries(roslz4 ${lz4_LIBRARIES} ${catkin_LIBRARIES})
 
 if(NOT ANDROID)
 # Python bindings
-set(Python_ADDITIONAL_VERSIONS "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}")
-find_package(PythonLibs "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}" REQUIRED)
+# ---- 替换原来的 FindPythonLibs ----
+# 关键：强制只在虚拟环境中查找 Python
+set(Python3_FIND_VIRTUALENV ONLY)
+find_package(Python3 3.8 COMPONENTS Interpreter Development REQUIRED)
+
+# 映射到旧变量名，保持下面代码不动
+set(PYTHON_INCLUDE_PATH ${Python3_INCLUDE_DIRS})
+set(PYTHON_LIBRARIES  ${Python3_LIBRARIES})
 include_directories(${PYTHON_INCLUDE_PATH})
 
 add_library(roslz4_py src/_roslz4module.c)
