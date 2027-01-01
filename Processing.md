@@ -160,6 +160,12 @@ sudo apt install liburdfdom-headers-dev
 sudo apt install libgpgme-dev
 ```
 
+## cv_bridge
+
+```bash
+sudo apt install libboost-python-dev
+```
+
 ## tf2_py
 
 I edited `src/geometry2/tf2_py/CMakeLists.txt`, same as rospack, and made it always use venv first.
