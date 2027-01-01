@@ -147,3 +147,9 @@ pip install empy==3.3.4
 ```bash
 sudo apt install liborocos-kdl-dev
 ```
+
+## urdf_parser_plugin
+
+```bash
+sudo apt install liburdfdom-headers-dev
+```
